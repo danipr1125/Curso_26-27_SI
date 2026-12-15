@@ -13,7 +13,7 @@ Configuración que fui eligiendo.
 | vCPU / RAM / disco | Disco de 24 GiB, unos 25,8 GB. | Recursos disponibles en la máquina utilizada. |
 | Esquema de particiones | /boot de 1 GB, / de 15 GB, /var de 5 GB y /home de 4,8 GB. Todas ext4. | Separar el sistema y los archivos. Elegí los tamaños con ayuda de la IA. |
 | Nombre del equipo | web02 | Para reconocer la VM. |
-| Contraseña de root (sí o vacía) | | |
+| Contraseña de root (sí o vacía) | Dejarla vacía | Para trabajar en el sistema con sudo. |
 | Software a instalar | Entorno de escritorio Debian, GNOME, servidor SSH y utilidades estándar. | Software elegido para esta instalación. |
 
 ## Parte B - Crear la VM
@@ -79,7 +79,7 @@ Estos son los comandos de comprobación y sus capturas.
 
 ### Identidad del equipo
 
-~~~bash
+~~~
 hostnamectl
 ~~~
 
@@ -87,7 +87,7 @@ hostnamectl
 
 ### Distribución y versión
 
-~~~bash
+~~~
 cat /etc/os-release
 ~~~
 
@@ -95,7 +95,7 @@ cat /etc/os-release
 
 ### Versión del núcleo
 
-~~~bash
+~~~
 uname -r
 ~~~
 
@@ -103,7 +103,7 @@ uname -r
 
 ### Particiones y sistemas de archivos
 
-~~~bash
+~~~
 lsblk -f
 ~~~
 
@@ -111,7 +111,7 @@ lsblk -f
 
 ### Espacio de la partición raíz
 
-~~~bash
+~~~
 df -h /
 ~~~
 
@@ -119,7 +119,7 @@ df -h /
 
 ### Montajes configurados
 
-~~~bash
+~~~
 cat /etc/fstab
 ~~~
 
@@ -127,7 +127,7 @@ cat /etc/fstab
 
 ### Interfaces y direcciones IP
 
-~~~bash
+~~~
 ip -br addr
 ~~~
 
@@ -135,7 +135,7 @@ ip -br addr
 
 ### Tabla de rutas
 
-~~~bash
+~~~
 ip route
 ~~~
 
@@ -143,7 +143,7 @@ La salida aparece en la captura anterior, junto a las direcciones IP.
 
 ### Permisos de sudo
 
-~~~bash
+~~~
 sudo -l
 ~~~
 
@@ -151,7 +151,7 @@ sudo -l
 
 ### Estado del servicio SSH
 
-~~~bash
+~~~
 systemctl is-active ssh
 ~~~
 
@@ -165,7 +165,7 @@ Pude entrar al escritorio con daniel y usar sudo. Al principio no tenía conexi�
 
 La práctica pide instalar y activar el agente con estas órdenes.
 
-~~~bash
+~~~
 sudo apt update && sudo apt install -y qemu-guest-agent
 sudo systemctl enable --now qemu-guest-agent
 ~~~
@@ -197,7 +197,7 @@ En mi /etc/fstab aparecen UUID para identificar las particiones. Así se pueden 
 
 Podría entrar como root con su contraseña. Para dar sudo a mi usuario, entraría como root, instalaría sudo y añadiría daniel al grupo.
 
-~~~bash
+~~~
 su -
 apt install sudo
 usermod -aG sudo daniel
