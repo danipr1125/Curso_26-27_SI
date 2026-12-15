@@ -79,81 +79,61 @@ Estos son los comandos de comprobación y sus capturas.
 
 ### Identidad del equipo
 
-~~~
 hostnamectl
-~~~
 
 ![Identidad y versión del sistema web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2856%29.png)
 
 ### Distribución y versión
 
-~~~
 cat /etc/os-release
-~~~
 
 ![Distribución y versión de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2857%29.png)
 
 ### Versión del núcleo
 
-~~~
 uname -r
-~~~
 
 ![Versión del núcleo de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%283%29.png)
 
 ### Particiones y sistemas de archivos
 
-~~~
 lsblk -f
-~~~
 
 ![Particiones y puntos de montaje de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%287%29.png)
 
 ### Espacio de la partición raíz
 
-~~~
 df -h /
-~~~
 
 ![Espacio de la partición raíz de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%288%29.png)
 
 ### Montajes configurados
 
-~~~
 cat /etc/fstab
-~~~
 
 ![Contenido de fstab en web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2811%29.png)
 
 ### Interfaces y direcciones IP
 
-~~~
 ip -br addr
-~~~
 
 ![Dirección IP de ens18 en web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2813%29.png)
 
 ### Tabla de rutas
 
-~~~
 ip route
-~~~
 
 ![Tabla de rutas de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2816%29.png)
 
 ### Permisos de sudo
 
-~~~
 sudo -l
-~~~
 
 ![Permisos de sudo de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2817%29.png)
 
 ### Estado del servicio SSH
 
-~~~
 systemctl is-active ssh
-~~~
 
 ![Servicio SSH activo](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2818%29.png)
 
@@ -165,10 +145,8 @@ Pude entrar con daniel. El equipo se llama web01, tiene Debian 13 y pude usar su
 
 La práctica pide instalar y activar el agente con estas órdenes.
 
-~~~
 sudo apt update && sudo apt install -y qemu-guest-agent
 sudo systemctl enable --now qemu-guest-agent
-~~~
 
 Al actualizar salió un error del DVD. Edité /etc/apt/sources.list y puse # delante de deb cdrom:. Después repetí la orden y pude continuar.
 
@@ -197,11 +175,9 @@ En mi /etc/fstab aparecen UUID para identificar las particiones. Así se pueden 
 
 Podría entrar como root con su contraseña. Para dar sudo a mi usuario, entraría como root, instalaría sudo y añadiría daniel al grupo.
 
-~~~
 su -
 apt install sudo
 usermod -aG sudo daniel
-~~~
 
 Después hay que cerrar la sesión del usuario y volver a entrar.
 

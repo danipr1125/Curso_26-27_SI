@@ -79,81 +79,61 @@ Estos son los comandos de comprobación y sus capturas.
 
 ### Identidad del equipo
 
-~~~
 hostnamectl
-~~~
 
 ![Identidad del equipo de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2839%29.png)
 
 ### Distribución y versión
 
-~~~
 cat /etc/os-release
-~~~
 
 ![Distribución y versión de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2840%29.png)
 
 ### Versión del núcleo
 
-~~~
 uname -r
-~~~
 
 ![Versión del núcleo de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2841%29.png)
 
 ### Particiones y sistemas de archivos
 
-~~~
 lsblk -f
-~~~
 
 ![Particiones y montajes de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2842%29.png)
 
 ### Espacio de la partición raíz
 
-~~~
 df -h /
-~~~
 
 ![Espacio de la partición raíz de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2843%29.png)
 
 ### Montajes configurados
 
-~~~
 cat /etc/fstab
-~~~
 
 ![Contenido de fstab en web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2844%29.png)
 
 ### Interfaces y direcciones IP
 
-~~~
 ip -br addr
-~~~
 
 ![Dirección IP y ruta de ens18 en web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2855%29.png)
 
 ### Tabla de rutas
 
-~~~
 ip route
-~~~
 
 La salida aparece en la captura anterior, junto a las direcciones IP.
 
 ### Permisos de sudo
 
-~~~
 sudo -l
-~~~
 
 ![Permisos sudo del usuario daniel](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2846%29.png)
 
 ### Estado del servicio SSH
 
-~~~
 systemctl is-active ssh
-~~~
 
 ![Servicio SSH activo](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2847%29.png)
 
@@ -165,10 +145,8 @@ Pude entrar al escritorio con daniel y usar sudo. Al principio no tenía conexi�
 
 La práctica pide instalar y activar el agente con estas órdenes.
 
-~~~
 sudo apt update && sudo apt install -y qemu-guest-agent
 sudo systemctl enable --now qemu-guest-agent
-~~~
 
 Al actualizar salió un error del DVD. Edité /etc/apt/sources.list y puse # delante de deb cdrom:. Después repetí la orden y pude continuar.
 
@@ -197,11 +175,9 @@ En mi /etc/fstab aparecen UUID para identificar las particiones. Así se pueden 
 
 Podría entrar como root con su contraseña. Para dar sudo a mi usuario, entraría como root, instalaría sudo y añadiría daniel al grupo.
 
-~~~
 su -
 apt install sudo
 usermod -aG sudo daniel
-~~~
 
 Después hay que cerrar la sesión del usuario y volver a entrar.
 
