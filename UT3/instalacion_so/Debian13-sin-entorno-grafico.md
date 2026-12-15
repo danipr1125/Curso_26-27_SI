@@ -59,15 +59,19 @@ Estas fueron las opciones que elegí.
 | /dev/sda3 | 10 GB | Primaria, ext4 | /var |
 | /dev/sda4 | 4,8 GB | Primaria, ext4 | /home |
 
+![Resumen final de las cuatro particiones](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2845%29.png)
+
 Me falta anotar la revisión del particionado con el profesor o un compañero.
 
 La instalación finalizó y Debian arrancó mostrando web01 login:. La retirada de la ISO estaba bloqueada en Proxmox.
+
+![Inicio de sesión de Debian en consola](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2854%29.png)
 
 Se rehízo el particionado después de instalar el sistema base. Fue necesario ejecutar de nuevo Instalar el sistema base antes de continuar.
 
 ## Parte D - Comprobaciones posteriores
 
-Estos son los comandos de comprobación. Me falta pegar las salidas completas.
+Estos son los comandos de comprobación. Incluyo algunas capturas y quedan salidas por añadir.
 
 ### Identidad del equipo
 
@@ -75,7 +79,7 @@ Estos son los comandos de comprobación. Me falta pegar las salidas completas.
 hostnamectl
 ~~~
 
-Me falta añadir la salida.
+![Identidad y versión del sistema web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2856%29.png)
 
 ### Distribución y versión
 
@@ -99,7 +103,7 @@ Me falta añadir la salida.
 lsblk -f
 ~~~
 
-Me falta añadir la salida.
+![Particiones y puntos de montaje de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%287%29.png)
 
 ### Espacio de la partición raíz
 
@@ -115,7 +119,7 @@ Me falta añadir la salida.
 cat /etc/fstab
 ~~~
 
-Me falta añadir la salida.
+![Contenido de fstab en web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2811%29.png)
 
 ### Interfaces y direcciones IP
 
@@ -123,7 +127,7 @@ Me falta añadir la salida.
 ip -br addr
 ~~~
 
-Me falta añadir la salida.
+![Dirección IP de ens18 en web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2813%29.png)
 
 ### Tabla de rutas
 
@@ -147,11 +151,11 @@ Me falta añadir la salida.
 systemctl is-active ssh
 ~~~
 
-Me falta añadir la salida.
+![Servicio SSH activo](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2818%29.png)
 
 ### Resultados observados
 
-Pude entrar con daniel. El equipo se llama web01, tiene Debian 13 y pude usar sudo. Me falta añadir las salidas de las comprobaciones.
+Pude entrar con daniel. El equipo se llama web01, tiene Debian 13 y pude usar sudo. He añadido algunas capturas de las comprobaciones.
 
 ### Agente de Proxmox
 
@@ -165,6 +169,8 @@ sudo systemctl enable --now qemu-guest-agent
 Al actualizar salió un error del DVD. Edité /etc/apt/sources.list y puse # delante de deb cdrom:. Después repetí la orden y pude continuar.
 
 El agente quedó instalado, pero al iniciarlo salió un error. Con ls /dev/virtio-ports/ comprobé que faltaba el directorio. Queda pendiente activar QEMU Guest Agent en Proxmox, porque no podía editar esa opción, y comprobar que aparezca la IP en Resumen.
+
+![Error al iniciar QEMU Guest Agent](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2824%29.png)
 
 ## Parte E - Preguntas
 
@@ -181,7 +187,7 @@ Se crearon manualmente cuatro particiones.
 
 ### 2. ¿Qué identificador usa `/etc/fstab` para cada partición y por qué?
 
-Debian suele usar UUID para identificar las particiones aunque cambie el nombre del disco. Me falta comprobarlo en mi /etc/fstab.
+En mi /etc/fstab aparecen UUID para identificar las particiones. Así se pueden reconocer aunque cambie el nombre del disco.
 
 ### 3. ¿Qué habría pasado si hubieras puesto contraseña a root? ¿Cómo darías sudo después a tu usuario?
 

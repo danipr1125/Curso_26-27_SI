@@ -50,6 +50,10 @@ Estas fueron las opciones que elegí.
 | tasksel | Entorno de escritorio Debian, GNOME, servidor SSH y utilidades estándar. |
 | GRUB | Instalado en /dev/sda |
 
+La selección de programas incluye GNOME, SSH y las utilidades estándar.
+
+![Selección de GNOME, SSH y utilidades estándar](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2889%29.png)
+
 ### Resumen final del particionado
 
 | Partición | Tamaño aproximado | Tipo | Punto de montaje |
@@ -63,9 +67,11 @@ Me falta anotar la revisión del particionado con el profesor o un compañero.
 
 La instalación finalizó y se accedió al escritorio GNOME. Queda pendiente confirmar si se retiró la ISO.
 
+![Pantalla de inicio de sesión gráfico de Debian](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2896%29.png)
+
 ## Parte D - Comprobaciones posteriores
 
-Estos son los comandos de comprobación. Me falta pegar las salidas completas.
+Estos son los comandos de comprobación. Incluyo algunas capturas y quedan salidas por añadir.
 
 ### Identidad del equipo
 
@@ -97,7 +103,7 @@ Me falta añadir la salida.
 lsblk -f
 ~~~
 
-Me falta añadir la salida.
+![Particiones y montajes de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2842%29.png)
 
 ### Espacio de la partición raíz
 
@@ -113,7 +119,7 @@ Me falta añadir la salida.
 cat /etc/fstab
 ~~~
 
-Me falta añadir la salida.
+![Contenido de fstab en web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2844%29.png)
 
 ### Interfaces y direcciones IP
 
@@ -121,7 +127,7 @@ Me falta añadir la salida.
 ip -br addr
 ~~~
 
-Me falta añadir la salida.
+![Dirección IP y ruta de ens18 en web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2855%29.png)
 
 ### Tabla de rutas
 
@@ -129,7 +135,7 @@ Me falta añadir la salida.
 ip route
 ~~~
 
-Me falta añadir la salida.
+La salida aparece en la captura anterior, junto a las direcciones IP.
 
 ### Permisos de sudo
 
@@ -137,7 +143,7 @@ Me falta añadir la salida.
 sudo -l
 ~~~
 
-Me falta añadir la salida.
+![Permisos sudo del usuario daniel](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2846%29.png)
 
 ### Estado del servicio SSH
 
@@ -145,11 +151,11 @@ Me falta añadir la salida.
 systemctl is-active ssh
 ~~~
 
-Me falta añadir la salida.
+![Servicio SSH activo](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2847%29.png)
 
 ### Resultados observados
 
-Pude entrar al escritorio con daniel y usar sudo. Al principio no tenía conexión. Activé ens18 desde el menú de red y después apareció la IP 172.20.1.251. Lo comprobé con ip -br addr e ip route. Me falta añadir las salidas completas.
+Pude entrar al escritorio con daniel y usar sudo. Al principio no tenía conexión. Activé ens18 desde el menú de red y después apareció la IP 172.20.1.251. Lo comprobé con ip -br addr e ip route. He añadido algunas capturas de las comprobaciones.
 
 ### Agente de Proxmox
 
@@ -163,6 +169,8 @@ sudo systemctl enable --now qemu-guest-agent
 Al actualizar salió un error del DVD. Edité /etc/apt/sources.list y puse # delante de deb cdrom:. Después repetí la orden y pude continuar.
 
 El agente quedó instalado, pero al iniciarlo salió un error. Con ls /dev/virtio-ports/ comprobé que faltaba el directorio. Queda pendiente activar QEMU Guest Agent en Proxmox, porque no podía editar esa opción, y comprobar que aparezca la IP en Resumen.
+
+![Error al iniciar QEMU Guest Agent](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2860%29.png)
 
 ## Parte E - Preguntas
 
@@ -179,7 +187,7 @@ Se crearon manualmente cuatro particiones.
 
 ### 2. ¿Qué identificador usa `/etc/fstab` para cada partición y por qué?
 
-Debian suele usar UUID para identificar las particiones aunque cambie el nombre del disco. Me falta comprobarlo en mi /etc/fstab.
+En mi /etc/fstab aparecen UUID para identificar las particiones. Así se pueden reconocer aunque cambie el nombre del disco.
 
 ### 3. ¿Qué habría pasado si hubieras puesto contraseña a root? ¿Cómo darías sudo después a tu usuario?
 
