@@ -71,7 +71,7 @@ Se rehízo el particionado después de instalar el sistema base. Fue necesario e
 
 ## Parte D - Comprobaciones posteriores
 
-Estos son los comandos de comprobación. Incluyo algunas capturas y quedan salidas por añadir.
+Estos son los comandos de comprobación y sus capturas.
 
 ### Identidad del equipo
 
@@ -87,7 +87,7 @@ hostnamectl
 cat /etc/os-release
 ~~~
 
-Me falta añadir la salida.
+![Distribución y versión de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2857%29.png)
 
 ### Versión del núcleo
 
@@ -95,7 +95,7 @@ Me falta añadir la salida.
 uname -r
 ~~~
 
-Me falta añadir la salida.
+![Versión del núcleo de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%283%29.png)
 
 ### Particiones y sistemas de archivos
 
@@ -111,7 +111,7 @@ lsblk -f
 df -h /
 ~~~
 
-Me falta añadir la salida.
+![Espacio de la partición raíz de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%288%29.png)
 
 ### Montajes configurados
 
@@ -135,7 +135,7 @@ ip -br addr
 ip route
 ~~~
 
-Me falta añadir la salida.
+![Tabla de rutas de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2816%29.png)
 
 ### Permisos de sudo
 
@@ -143,7 +143,7 @@ Me falta añadir la salida.
 sudo -l
 ~~~
 
-Me falta añadir la salida.
+![Permisos de sudo de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2817%29.png)
 
 ### Estado del servicio SSH
 

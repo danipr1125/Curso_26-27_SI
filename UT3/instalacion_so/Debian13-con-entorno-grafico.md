@@ -71,7 +71,7 @@ La instalación finalizó y se accedió al escritorio GNOME. Queda pendiente con
 
 ## Parte D - Comprobaciones posteriores
 
-Estos son los comandos de comprobación. Incluyo algunas capturas y quedan salidas por añadir.
+Estos son los comandos de comprobación y sus capturas.
 
 ### Identidad del equipo
 
@@ -79,7 +79,7 @@ Estos son los comandos de comprobación. Incluyo algunas capturas y quedan salid
 hostnamectl
 ~~~
 
-Me falta añadir la salida.
+![Identidad del equipo de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2839%29.png)
 
 ### Distribución y versión
 
@@ -87,7 +87,7 @@ Me falta añadir la salida.
 cat /etc/os-release
 ~~~
 
-Me falta añadir la salida.
+![Distribución y versión de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2840%29.png)
 
 ### Versión del núcleo
 
@@ -95,7 +95,7 @@ Me falta añadir la salida.
 uname -r
 ~~~
 
-Me falta añadir la salida.
+![Versión del núcleo de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2841%29.png)
 
 ### Particiones y sistemas de archivos
 
@@ -111,7 +111,7 @@ lsblk -f
 df -h /
 ~~~
 
-Me falta añadir la salida.
+![Espacio de la partición raíz de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2843%29.png)
 
 ### Montajes configurados
 
