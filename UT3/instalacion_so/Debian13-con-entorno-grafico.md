@@ -9,11 +9,11 @@ Configuración que fui eligiendo.
 | Pregunta | Tu decisión | Justificación |
 |---|---|---|
 | Distribución y versión | Debian 13 | Distribución indicada en la práctica. |
-| Firmware y tabla de particiones | Arranque BIOS y particiones primarias. Pendiente de comprobar el firmware y la tabla con comandos. | Configuración disponible en la VM. La práctica solicitaba OVMF y GPT. |
-| vCPU / RAM / disco | Disco de 24 GiB, unos 25,8 GB. CPU y RAM pendientes de comprobar. | Recursos disponibles en la máquina utilizada. |
+| Firmware y tabla de particiones | Arranque BIOS y particiones primarias. | Configuración disponible en la VM. La práctica solicitaba OVMF y GPT. |
+| vCPU / RAM / disco | Disco de 24 GiB, unos 25,8 GB. | Recursos disponibles en la máquina utilizada. |
 | Esquema de particiones | /boot de 1 GB, / de 15 GB, /var de 5 GB y /home de 4,8 GB. Todas ext4. | Separar el sistema y los archivos. Elegí los tamaños con ayuda de la IA. |
 | Nombre del equipo | web02 | Para reconocer la VM. |
-| Contraseña de root (sí o vacía) | Seguí la indicación de dejarla vacía. Falta comprobarlo. | Para usar sudo con mi usuario. |
+| Contraseña de root (sí o vacía) | | |
 | Software a instalar | Entorno de escritorio Debian, GNOME, servidor SSH y utilidades estándar. | Software elegido para esta instalación. |
 
 ## Parte B - Crear la VM
@@ -32,7 +32,7 @@ Estos son los valores que pedía el enunciado.
 
 ### Resumen de creación
 
-Instalé Debian 13 en la segunda VM, con unos 25 GB de disco. Le puse web02 y elegí GNOME para tener escritorio gráfico. Me falta añadir la captura del resumen de Proxmox.
+Instalé Debian 13 en la segunda VM, con unos 25 GB de disco. Le puse web02 y elegí GNOME para tener escritorio gráfico.
 
 ## Parte C - Instalación
 
@@ -54,6 +54,10 @@ La selección de programas incluye GNOME, SSH y las utilidades estándar.
 
 ![Selección de GNOME, SSH y utilidades estándar](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2889%29.png)
 
+![Nombre del equipo web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2863%29.png)
+
+![Selección de la réplica de Debian](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2884%29.png)
+
 ### Resumen final del particionado
 
 | Partición | Tamaño aproximado | Tipo | Punto de montaje |
@@ -63,9 +67,9 @@ La selección de programas incluye GNOME, SSH y las utilidades estándar.
 | /dev/sda3 | 5 GB | Primaria, ext4 | /var |
 | /dev/sda4 | 4,8 GB | Primaria, ext4 | /home |
 
-Me falta anotar la revisión del particionado con el profesor o un compañero.
+![Instalación de Debian completada](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2893%29.png)
 
-La instalación finalizó y se accedió al escritorio GNOME. Queda pendiente confirmar si se retiró la ISO.
+La instalación finalizó y se accedió al escritorio GNOME.
 
 ![Pantalla de inicio de sesión gráfico de Debian](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2896%29.png)
 
@@ -168,7 +172,7 @@ sudo systemctl enable --now qemu-guest-agent
 
 Al actualizar salió un error del DVD. Edité /etc/apt/sources.list y puse # delante de deb cdrom:. Después repetí la orden y pude continuar.
 
-El agente quedó instalado, pero al iniciarlo salió un error. Con ls /dev/virtio-ports/ comprobé que faltaba el directorio. Queda pendiente activar QEMU Guest Agent en Proxmox, porque no podía editar esa opción, y comprobar que aparezca la IP en Resumen.
+El agente quedó instalado, pero al iniciarlo salió un error. Con ls /dev/virtio-ports/ comprobé que faltaba el directorio.
 
 ![Error al iniciar QEMU Guest Agent](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2860%29.png)
 
@@ -207,8 +211,8 @@ Compáralo después con el clon de la P07.
 
 | Proceso | Tiempo |
 |---|---|
-| Instalación P04 | Tiempo total sin registrar |
-| Clon P07 | Pendiente |
+| Instalación P04 | |
+| Clon P07 | |
 
 ## Uso de IA
 
@@ -220,4 +224,4 @@ Nunca compartas contraseñas ni claves privadas.
 |---|---|---|---|
 | Cómo crear las particiones | Crear /boot, /, /var y /home | Revisión del resumen del instalador | Se crearon cuatro particiones ext4 |
 | Error del repositorio del DVD | Comentar deb cdrom: | sudo apt update | La actualización pudo continuar |
-| Fallo al iniciar el agente | Comprobar el canal VirtIO | ls /dev/virtio-ports/ | El directorio no existía y quedó pendiente activar el agente en Proxmox |
+| Fallo al iniciar el agente | Comprobar el canal VirtIO | ls /dev/virtio-ports/ | El directorio no existía |

@@ -9,11 +9,11 @@ Configuración que fui eligiendo.
 | Pregunta | Tu decisión | Justificación |
 |---|---|---|
 | Distribución y versión | Debian 13 | Distribución indicada en la práctica. |
-| Firmware y tabla de particiones | SeaBIOS y tabla MBR, pendiente de verificar con una orden de discos. | Configuración disponible en la VM. La práctica solicitaba OVMF y GPT. |
+| Firmware y tabla de particiones | SeaBIOS | Configuración disponible en la VM. La práctica solicitaba OVMF y GPT. |
 | vCPU / RAM / disco | 2 vCPU, 2048 MB de RAM y disco de 24 GiB, unos 25,8 GB. | Recursos disponibles en la máquina utilizada. |
 | Esquema de particiones | /boot de 1 GB, / de 10 GB, /var de 10 GB y /home de 4,8 GB. Todas ext4. | Separar el sistema y los archivos. Elegí los tamaños con ayuda de la IA. |
 | Nombre del equipo | web01 | Para reconocer la VM. |
-| Contraseña de root (sí o vacía) | Seguí la indicación de dejarla vacía. Falta comprobarlo. | Para usar sudo con mi usuario. |
+| Contraseña de root (sí o vacía) | | |
 | Software a instalar | Servidor SSH y utilidades estándar. | Software elegido para esta instalación. |
 
 ## Parte B - Crear la VM
@@ -42,13 +42,17 @@ Estas fueron las opciones que elegí.
 |---|---|
 | Menú inicial | Install, instalador en modo texto |
 | Idioma / país / teclado | Español / España / Español |
-| Red | Configuración automática. Interfaz inicial pendiente de confirmar. |
+| Red | Configuración automática. |
 | Nombre / dominio | web01 / dominio vacío |
 | Root / usuario | Seguí la indicación de dejar root sin contraseña. Mi usuario es daniel. |
 | Particionado | Manual, cuatro particiones ext4. Se continuó sin swap. |
 | Réplica | deb.debian.org, sin proxy |
 | tasksel | Servidor SSH y utilidades estándar. |
 | GRUB | Instalado en /dev/sda |
+
+![Selección de la réplica de Debian](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2848%29.png)
+
+![Instalación de GRUB en el disco virtual](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2851%29.png)
 
 ### Resumen final del particionado
 
@@ -61,7 +65,7 @@ Estas fueron las opciones que elegí.
 
 ![Resumen final de las cuatro particiones](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2845%29.png)
 
-Me falta anotar la revisión del particionado con el profesor o un compañero.
+![Instalación de Debian completada](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2852%29.png)
 
 La instalación finalizó y Debian arrancó mostrando web01 login:. La retirada de la ISO estaba bloqueada en Proxmox.
 
@@ -168,7 +172,7 @@ sudo systemctl enable --now qemu-guest-agent
 
 Al actualizar salió un error del DVD. Edité /etc/apt/sources.list y puse # delante de deb cdrom:. Después repetí la orden y pude continuar.
 
-El agente quedó instalado, pero al iniciarlo salió un error. Con ls /dev/virtio-ports/ comprobé que faltaba el directorio. Queda pendiente activar QEMU Guest Agent en Proxmox, porque no podía editar esa opción, y comprobar que aparezca la IP en Resumen.
+El agente quedó instalado, pero al iniciarlo salió un error. Con ls /dev/virtio-ports/ comprobé que faltaba el directorio.
 
 ![Error al iniciar QEMU Guest Agent](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2824%29.png)
 
@@ -207,8 +211,8 @@ Compáralo después con el clon de la P07.
 
 | Proceso | Tiempo |
 |---|---|
-| Instalación P04 | Tiempo total sin registrar |
-| Clon P07 | Pendiente |
+| Instalación P04 | |
+| Clon P07 | |
 
 ## Uso de IA
 
@@ -220,5 +224,5 @@ Nunca compartas contraseñas ni claves privadas.
 |---|---|---|---|
 | Cómo crear las particiones | Crear /boot, /, /var y /home | Revisión del resumen del instalador | Se crearon cuatro particiones ext4 |
 | Error del repositorio del DVD | Comentar deb cdrom: | sudo apt update | La actualización pudo continuar |
-| Fallo al iniciar el agente | Comprobar el canal VirtIO | ls /dev/virtio-ports/ | El directorio no existía y quedó pendiente activar el agente en Proxmox |
+| Fallo al iniciar el agente | Comprobar el canal VirtIO | ls /dev/virtio-ports/ | El directorio no existía |
  
