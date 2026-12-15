@@ -44,7 +44,7 @@ Estas fueron las opciones que elegí.
 | Idioma / país / teclado | Español / España / Español |
 | Red | Configuración automática. Después se activó ens18 desde GNOME. |
 | Nombre / dominio | web02 / dominio vacío |
-| Root / usuario | Seguí la indicación de dejar root sin contraseña. Mi usuario es daniel. |
+| Root / usuario | Root sin contraseña para trabajar con sudo. Usuario daniel. |
 | Particionado | Manual, cuatro particiones ext4. Se continuó sin swap. |
 | Réplica | deb.debian.org, sin proxy |
 | tasksel | Entorno de escritorio Debian, GNOME, servidor SSH y utilidades estándar. |

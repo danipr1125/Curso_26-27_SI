@@ -44,7 +44,7 @@ Estas fueron las opciones que elegí.
 | Idioma / país / teclado | Español / España / Español |
 | Red | Configuración automática. |
 | Nombre / dominio | web01 / dominio vacío |
-| Root / usuario | Seguí la indicación de dejar root sin contraseña. Mi usuario es daniel. |
+| Root / usuario | Root sin contraseña para trabajar con sudo. Usuario daniel. |
 | Particionado | Manual, cuatro particiones ext4. Se continuó sin swap. |
 | Réplica | deb.debian.org, sin proxy |
 | tasksel | Servidor SSH y utilidades estándar. |
