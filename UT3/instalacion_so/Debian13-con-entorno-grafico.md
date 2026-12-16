@@ -54,7 +54,7 @@ Arranqué la ISO y elegí Graphical install. Puse español, España y teclado es
 
 Dejé root sin contraseña para trabajar con sudo y creé mi usuario daniel. La contraseña del usuario es la que uso para entrar y para ejecutar sudo.
 
-![Nombre del equipo](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2863%29.png)
+![Nombre del equipo](<../IMG/entornoGráfico/ImagenCEG (63).png>)
 
 Aquí puse web02 para reconocer la máquina.
 
@@ -69,7 +69,7 @@ Elegí el particionado manual y revisé que estaba usando el disco virtual de es
 | /dev/sda3 | 5 GB | Primaria, ext4 | /var |
 | /dev/sda4 | 4,8 GB | Primaria, ext4 | /home |
 
-![Resumen del particionado](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2877%29.png)
+![Resumen del particionado](<../IMG/entornoGráfico/ImagenCEG (77).png>)
 
 Aquí se ven las cuatro particiones antes de guardar los cambios.
 
@@ -77,7 +77,7 @@ Aquí se ven las cuatro particiones antes de guardar los cambios.
 
 Elegí deb.debian.org como réplica y dejé el proxy vacío.
 
-![Réplica de Debian](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2884%29.png)
+![Réplica de Debian](<../IMG/entornoGráfico/ImagenCEG (84).png>)
 
 Elegí esta réplica para descargar los paquetes de Debian.
 
@@ -85,7 +85,7 @@ En la instalación que muestran mis capturas marqué GNOME, servidor SSH y utili
 
 Marcar servidor SSH en esta pantalla instala sshd durante la instalación. Si se deja desmarcado, el servidor SSH podría faltar al terminar.
 
-![Selección anterior de software](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2889%29.png)
+![Selección anterior de software](<../IMG/entornoGráfico/ImagenCEG (89).png>)
 
 Esta captura es de la instalación anterior con GNOME.
 
@@ -93,15 +93,15 @@ Esta captura es de la instalación anterior con GNOME.
 
 Instalé GRUB en /dev/sda, el disco virtual. Si se elige otro disco o se omite el cargador, el sistema puede fallar al arrancar.
 
-![Instalación del cargador de arranque](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2890%29.png)
+![Instalación del cargador de arranque](<../IMG/entornoGráfico/ImagenCEG (90).png>)
 
 Aquí se ve el paso de instalación de GRUB.
 
-![Instalación completada](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2893%29.png)
+![Instalación completada](<../IMG/entornoGráfico/ImagenCEG (93).png>)
 
 Aquí terminó la instalación y pude reiniciar la máquina.
 
-![Primer arranque de Debian](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2896%29.png)
+![Primer arranque de Debian](<../IMG/entornoGráfico/ImagenCEG (96).png>)
 
 Aquí aparece el inicio de sesión gráfico.
 
@@ -121,7 +121,7 @@ Estos son los comandos de comprobación y sus capturas.
 
 hostnamectl
 
-![Identidad del equipo de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2839%29.png)
+![Identidad del equipo de web02](<../IMG/entornoGráfico/ImagenCEG (39).png>)
 
 Aquí comprobé el nombre del equipo y la versión de Debian.
 
@@ -129,7 +129,7 @@ Aquí comprobé el nombre del equipo y la versión de Debian.
 
 cat /etc/os-release
 
-![Distribución y versión de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2840%29.png)
+![Distribución y versión de web02](<../IMG/entornoGráfico/ImagenCEG (40).png>)
 
 Aquí se ve que instalé Debian 13.
 
@@ -137,7 +137,7 @@ Aquí se ve que instalé Debian 13.
 
 uname -r
 
-![Versión del núcleo de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2841%29.png)
+![Versión del núcleo de web02](<../IMG/entornoGráfico/ImagenCEG (41).png>)
 
 Con esta orden comprobé la versión del núcleo.
 
@@ -145,7 +145,7 @@ Con esta orden comprobé la versión del núcleo.
 
 lsblk -f
 
-![Particiones y montajes de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2842%29.png)
+![Particiones y montajes de web02](<../IMG/entornoGráfico/ImagenCEG (42).png>)
 
 Aquí revisé las particiones y dónde se montan.
 
@@ -153,7 +153,7 @@ Aquí revisé las particiones y dónde se montan.
 
 df -h /
 
-![Espacio de la partición raíz de web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2843%29.png)
+![Espacio de la partición raíz de web02](<../IMG/entornoGráfico/ImagenCEG (43).png>)
 
 Aquí comprobé el espacio que ocupa el sistema.
 
@@ -161,7 +161,7 @@ Aquí comprobé el espacio que ocupa el sistema.
 
 cat /etc/fstab
 
-![Contenido de fstab en web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2844%29.png)
+![Contenido de fstab en web02](<../IMG/entornoGráfico/ImagenCEG (44).png>)
 
 En este archivo aparecen los UUID y los puntos de montaje.
 
@@ -169,7 +169,7 @@ En este archivo aparecen los UUID y los puntos de montaje.
 
 ip -br addr
 
-![Dirección IP y ruta de ens18 en web02](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2855%29.png)
+![Dirección IP y ruta de ens18 en web02](<../IMG/entornoGráfico/ImagenCEG (55).png>)
 
 Aquí comprobé la dirección IP de la máquina.
 
@@ -183,7 +183,7 @@ La salida aparece en la captura anterior, junto a las direcciones IP.
 
 sudo -l
 
-![Permisos sudo del usuario daniel](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2846%29.png)
+![Permisos sudo del usuario daniel](<../IMG/entornoGráfico/ImagenCEG (46).png>)
 
 Aquí comprobé que mi usuario puede usar sudo.
 
@@ -191,7 +191,7 @@ Aquí comprobé que mi usuario puede usar sudo.
 
 systemctl is-active ssh
 
-![Servicio SSH activo](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2847%29.png)
+![Servicio SSH activo](<../IMG/entornoGráfico/ImagenCEG (47).png>)
 
 La salida active muestra que el servicio SSH está funcionando.
 
@@ -210,7 +210,7 @@ Al actualizar salió un error del DVD. Edité /etc/apt/sources.list y puse # del
 
 El agente quedó instalado, pero al iniciarlo salió un error. Con ls /dev/virtio-ports/ comprobé que faltaba el directorio.
 
-![Error al iniciar QEMU Guest Agent](../IMG/entornoGr%C3%A1fico/ImagenCEG%20%2860%29.png)
+![Error al iniciar QEMU Guest Agent](<../IMG/entornoGráfico/ImagenCEG (60).png>)
 
 Aquí se ve el error que me salió al iniciar el agente de Proxmox.
 
@@ -218,13 +218,13 @@ Aquí se ve el error que me salió al iniciar el agente de Proxmox.
 
 Abrí la terminal de web02 y comprobé su dirección con ip -br a.
 
-![Dirección actual de web02](../IMG/entornoGr%C3%A1fico/Imagen_sshCEG%281%29.png)
+![Dirección actual de web02](<../IMG/entornoGráfico/Imagen_sshCEG(1).png>)
 
 Aquí ens18 tiene la IP 172.20.1.250.
 
 Después ejecuté sudo systemctl status ssh.
 
-![Estado completo del servicio SSH en web02](../IMG/entornoGr%C3%A1fico/Imagen_sshCEG%282%29.png)
+![Estado completo del servicio SSH en web02](<../IMG/entornoGráfico/Imagen_sshCEG(2).png>)
 
 Aquí se ve que SSH está activo, habilitado y escuchando en el puerto 22.
 

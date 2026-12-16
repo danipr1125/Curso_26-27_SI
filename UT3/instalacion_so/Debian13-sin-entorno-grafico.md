@@ -54,7 +54,7 @@ Arranqué la ISO y elegí Install. Puse español, España y teclado español. De
 
 Dejé root sin contraseña para trabajar con sudo y creé mi usuario daniel. La contraseña del usuario es la que uso para entrar y para ejecutar sudo.
 
-![Nombre de dominio](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2833%29.png)
+![Nombre de dominio](<../IMG/sinEntornoGráfico/ImagenSEG (33).png>)
 
 Aquí dejé el dominio vacío.
 
@@ -69,7 +69,7 @@ Elegí el particionado manual y revisé que estaba usando el disco virtual de es
 | /dev/sda3 | 10 GB | Primaria, ext4 | /var |
 | /dev/sda4 | 4,8 GB | Primaria, ext4 | /home |
 
-![Resumen del particionado](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2845%29.png)
+![Resumen del particionado](<../IMG/sinEntornoGráfico/ImagenSEG (45).png>)
 
 Aquí revisé el tamaño y el montaje de las cuatro particiones.
 
@@ -77,7 +77,7 @@ Aquí revisé el tamaño y el montaje de las cuatro particiones.
 
 Elegí deb.debian.org como réplica y dejé el proxy vacío.
 
-![Réplica de Debian](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2848%29.png)
+![Réplica de Debian](<../IMG/sinEntornoGráfico/ImagenSEG (48).png>)
 
 Elegí esta réplica para descargar los paquetes de Debian.
 
@@ -85,7 +85,7 @@ Para esta máquina elegí servidor SSH y utilidades estándar, dejando el escrit
 
 Marcar servidor SSH en esta pantalla instala sshd durante la instalación. Si se deja desmarcado, el servidor SSH podría faltar al terminar.
 
-![Pantalla de selección de software](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2850%29.png)
+![Pantalla de selección de software](<../IMG/sinEntornoGráfico/ImagenSEG (50).png>)
 
 Aquí aparece la pantalla donde revisé los programas que iba a instalar.
 
@@ -93,15 +93,15 @@ Aquí aparece la pantalla donde revisé los programas que iba a instalar.
 
 Instalé GRUB en /dev/sda, el disco virtual. Si se elige otro disco o se omite el cargador, el sistema puede fallar al arrancar.
 
-![Instalación del cargador de arranque](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2851%29.png)
+![Instalación del cargador de arranque](<../IMG/sinEntornoGráfico/ImagenSEG (51).png>)
 
 Aquí se ve el paso de instalación de GRUB.
 
-![Instalación completada](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2852%29.png)
+![Instalación completada](<../IMG/sinEntornoGráfico/ImagenSEG (52).png>)
 
 Aquí terminó la instalación y pude reiniciar la máquina.
 
-![Primer arranque de Debian](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2854%29.png)
+![Primer arranque de Debian](<../IMG/sinEntornoGráfico/ImagenSEG (54).png>)
 
 Aquí aparece el inicio de sesión en consola.
 
@@ -121,7 +121,7 @@ Estos son los comandos de comprobación y sus capturas.
 
 hostnamectl
 
-![Identidad y versión del sistema web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2856%29.png)
+![Identidad y versión del sistema web01](<../IMG/sinEntornoGráfico/ImagenSEG (56).png>)
 
 Aquí comprobé el nombre del equipo y la versión de Debian.
 
@@ -129,7 +129,7 @@ Aquí comprobé el nombre del equipo y la versión de Debian.
 
 cat /etc/os-release
 
-![Distribución y versión de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2857%29.png)
+![Distribución y versión de web01](<../IMG/sinEntornoGráfico/ImagenSEG (57).png>)
 
 Aquí se ve que instalé Debian 13.
 
@@ -137,7 +137,7 @@ Aquí se ve que instalé Debian 13.
 
 uname -r
 
-![Versión del núcleo de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%283%29.png)
+![Versión del núcleo de web01](<../IMG/sinEntornoGráfico/ImagenSEG (3).png>)
 
 Con esta orden comprobé la versión del núcleo.
 
@@ -145,7 +145,7 @@ Con esta orden comprobé la versión del núcleo.
 
 lsblk -f
 
-![Particiones y puntos de montaje de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%287%29.png)
+![Particiones y puntos de montaje de web01](<../IMG/sinEntornoGráfico/ImagenSEG (7).png>)
 
 Aquí revisé las particiones y dónde se montan.
 
@@ -153,7 +153,7 @@ Aquí revisé las particiones y dónde se montan.
 
 df -h /
 
-![Espacio de la partición raíz de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%288%29.png)
+![Espacio de la partición raíz de web01](<../IMG/sinEntornoGráfico/ImagenSEG (8).png>)
 
 Aquí comprobé el espacio que ocupa el sistema.
 
@@ -161,7 +161,7 @@ Aquí comprobé el espacio que ocupa el sistema.
 
 cat /etc/fstab
 
-![Contenido de fstab en web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2811%29.png)
+![Contenido de fstab en web01](<../IMG/sinEntornoGráfico/ImagenSEG (11).png>)
 
 En este archivo aparecen los UUID y los puntos de montaje.
 
@@ -169,7 +169,7 @@ En este archivo aparecen los UUID y los puntos de montaje.
 
 ip -br addr
 
-![Dirección IP de ens18 en web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2813%29.png)
+![Dirección IP de ens18 en web01](<../IMG/sinEntornoGráfico/ImagenSEG (13).png>)
 
 Aquí comprobé la dirección IP de la máquina.
 
@@ -177,7 +177,7 @@ Aquí comprobé la dirección IP de la máquina.
 
 ip route
 
-![Tabla de rutas de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2816%29.png)
+![Tabla de rutas de web01](<../IMG/sinEntornoGráfico/ImagenSEG (16).png>)
 
 Aquí comprobé la puerta de enlace que usa la máquina.
 
@@ -185,7 +185,7 @@ Aquí comprobé la puerta de enlace que usa la máquina.
 
 sudo -l
 
-![Permisos de sudo de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2817%29.png)
+![Permisos de sudo de web01](<../IMG/sinEntornoGráfico/ImagenSEG (17).png>)
 
 Aquí comprobé que mi usuario puede usar sudo.
 
@@ -193,7 +193,7 @@ Aquí comprobé que mi usuario puede usar sudo.
 
 systemctl is-active ssh
 
-![Servicio SSH activo](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2818%29.png)
+![Servicio SSH activo](<../IMG/sinEntornoGráfico/ImagenSEG (18).png>)
 
 La salida active muestra que el servicio SSH está funcionando.
 
@@ -212,7 +212,7 @@ Al actualizar salió un error del DVD. Edité /etc/apt/sources.list y puse # del
 
 El agente quedó instalado, pero al iniciarlo salió un error. Con ls /dev/virtio-ports/ comprobé que faltaba el directorio.
 
-![Error al iniciar QEMU Guest Agent](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2824%29.png)
+![Error al iniciar QEMU Guest Agent](<../IMG/sinEntornoGráfico/ImagenSEG (24).png>)
 
 Aquí se ve el error que me salió al iniciar el agente de Proxmox.
 
@@ -220,27 +220,27 @@ Aquí se ve el error que me salió al iniciar el agente de Proxmox.
 
 Entré con daniel en web01 y escribí ssh-keygen -t ed25519.
 
-![Orden para generar la clave en web01](../IMG/sinEntornoGr%C3%A1fico/Imagen_sshSEG%281%29.png)
+![Orden para generar la clave en web01](<../IMG/sinEntornoGráfico/Imagen_sshSEG(1).png>)
 
 Aquí se ve que empecé a crear la clave desde la máquina sin escritorio.
 
-![Resultado de ssh-keygen en web01](../IMG/sinEntornoGr%C3%A1fico/Imagen_sshSEG%282%29.png)
+![Resultado de ssh-keygen en web01](<../IMG/sinEntornoGráfico/Imagen_sshSEG(2).png>)
 
 Aquí se crearon id_ed25519 e id_ed25519.pub dentro de /home/daniel/.ssh.
 
-![Archivos de la clave SSH](../IMG/sinEntornoGr%C3%A1fico/Imagen_sshSEG%283%29.png)
+![Archivos de la clave SSH](<../IMG/sinEntornoGráfico/Imagen_sshSEG(3).png>)
 
 Con ls comprobé que estaban los dos archivos. El archivo terminado en .pub es la clave pública.
 
 Después miré la dirección de la máquina con ip -br a.
 
-![Dirección actual de web01](../IMG/sinEntornoGr%C3%A1fico/Imagen_sshSEG%284%29.png)
+![Dirección actual de web01](<../IMG/sinEntornoGráfico/Imagen_sshSEG(4).png>)
 
 Aquí ens18 tiene la IP 172.20.1.254.
 
 ### Prueba de copia de la clave
 
-![Resultado de la copia de clave realizada](../IMG/sinEntornoGr%C3%A1fico/Imagen_sshSEG%285%29.png)
+![Resultado de la copia de clave realizada](<../IMG/sinEntornoGráfico/Imagen_sshSEG(5).png>)
 
 En esta prueba ejecuté ssh-copy-id daniel@127.20.1.250 y apareció Number of key(s) added: 1. La dirección que escribí empieza por 127 y pertenece al bucle local, así que esta captura no demuestra una conexión a web02. Para la entrega tengo que crear la clave desde web02 y copiarla a web01, usando su IP 172.20.1.254.
 
@@ -248,7 +248,7 @@ En esta prueba ejecuté ssh-copy-id daniel@127.20.1.250 y apareció Number of ke
 
 Ejecuté sudo systemctl status ssh.
 
-![Estado completo del servicio SSH en web01](../IMG/sinEntornoGr%C3%A1fico/Imagen_sshSEG%286%29.png)
+![Estado completo del servicio SSH en web01](<../IMG/sinEntornoGráfico/Imagen_sshSEG(6).png>)
 
 Aquí SSH aparece activo y habilitado. También se ve que escucha en el puerto 22.
 
