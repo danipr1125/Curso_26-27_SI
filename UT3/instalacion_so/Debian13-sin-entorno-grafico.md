@@ -2,23 +2,23 @@
 
 @autor:Isaías FL
 
-## Parte A · Ficha de planificación
+## Parte A - Ficha de planificación
 
-Completa la tabla antes de crear la máquina virtual.
+Configuración que fui eligiendo.
 
 | Pregunta | Tu decisión | Justificación |
 |---|---|---|
-| Distribución y versión | | |
-| Firmware y tabla de particiones | | |
-| vCPU / RAM / disco | | |
-| Esquema de particiones | | |
-| Nombre del equipo | | |
-| Contraseña de root (sí o vacía) | | |
-| Software a instalar | | |
+| Distribución y versión | Debian 13 | Distribución indicada en la práctica. |
+| Firmware y tabla de particiones | SeaBIOS | Configuración disponible en la VM. La práctica solicitaba OVMF y GPT. |
+| vCPU / RAM / disco | 2 vCPU, 2048 MB de RAM y disco de 24 GiB, unos 25,8 GB. | Recursos disponibles en la máquina utilizada. |
+| Esquema de particiones | /boot de 1 GB, / de 10 GB, /var de 10 GB y /home de 4,8 GB. Todas ext4. | Separar el sistema y los archivos. Elegí los tamaños con ayuda de la IA. |
+| Nombre del equipo | web01 | Para reconocer la VM. |
+| Contraseña de root (sí o vacía) | Dejarla vacía | Para trabajar en el sistema con sudo. |
+| Software a instalar | Servidor SSH y utilidades estándar. | Software elegido para esta instalación. |
 
-## Parte B · Crear la VM
+## Parte B - Crear la VM
 
-Utiliza el VMID asignado por el profesor.
+Estos son los valores que pedía el enunciado.
 
 | Pestaña | Valor |
 |---|---|
@@ -32,173 +32,154 @@ Utiliza el VMID asignado por el profesor.
 
 ### Resumen de creación
 
-Copia aquí el resumen antes de confirmar la creación de la VM.
+Usé la VM asignada en Proxmox, con 2 núcleos, 2 GB de RAM y unos 25 GB de disco. Instalé Debian 13. No pude cambiar la BIOS porque la opción de editar estaba bloqueada.
 
-## Parte C · Instalación
+## Parte C - Instalación
 
-Abre la Consola y sigue las fases del T4, apartado 5. Anota cada pantalla y la opción elegida.
+Estas fueron las opciones que elegí.
 
 | Fase | Opción elegida |
 |---|---|
-| Menú inicial | |
-| Idioma / país / teclado | |
-| Red | |
-| Nombre / dominio | |
-| Root / usuario | |
-| Particionado | |
-| Réplica | |
-| tasksel | |
-| GRUB | |
+| Menú inicial | Install, instalador en modo texto |
+| Idioma / país / teclado | Español / España / Español |
+| Red | Configuración automática. |
+| Nombre / dominio | web01 / dominio vacío |
+| Root / usuario | Root sin contraseña para trabajar con sudo. Usuario daniel. |
+| Particionado | Manual, cuatro particiones ext4. Se continuó sin swap. |
+| Réplica | deb.debian.org, sin proxy |
+| tasksel | Servidor SSH y utilidades estándar. |
+| GRUB | Instalado en /dev/sda |
+
+![Selección de la réplica de Debian](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2848%29.png)
+
+![Instalación de GRUB en el disco virtual](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2851%29.png)
 
 ### Resumen final del particionado
 
-Copia aquí el resumen final.
+| Partición | Tamaño aproximado | Tipo | Punto de montaje |
+|---|---|---|---|
+| /dev/sda1 | 1 GB | Primaria, ext4 | /boot |
+| /dev/sda2 | 10 GB | Primaria, ext4 | / |
+| /dev/sda3 | 10 GB | Primaria, ext4 | /var |
+| /dev/sda4 | 4,8 GB | Primaria, ext4 | /home |
 
-> **Punto de control.** Antes de «Escribir los cambios en los discos», llama al profesor o compara el esquema de particiones con un compañero.
+![Resumen final de las cuatro particiones](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2845%29.png)
 
-Al terminar, entra en **Hardware → CD/DVD → No usar ningún medio**, o retira la ISO, y reinicia.
+![Instalación de Debian completada](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2852%29.png)
 
-## Parte D · Comprobaciones posteriores
+La instalación finalizó y Debian arrancó mostrando web01 login:. La retirada de la ISO estaba bloqueada en Proxmox.
 
-Inicia sesión con tu usuario y ejecuta los siguientes comandos. Copia sus salidas.
+![Inicio de sesión de Debian en consola](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2854%29.png)
+
+Se rehízo el particionado después de instalar el sistema base. Fue necesario ejecutar de nuevo Instalar el sistema base antes de continuar.
+
+## Parte D - Comprobaciones posteriores
+
+Estos son los comandos de comprobación y sus capturas.
 
 ### Identidad del equipo
 
-~~~bash
 hostnamectl
-~~~
 
-**Salida**
-
-~~~text
-~~~
+![Identidad y versión del sistema web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2856%29.png)
 
 ### Distribución y versión
 
-~~~bash
 cat /etc/os-release
-~~~
 
-**Salida**
-
-~~~text
-~~~
+![Distribución y versión de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2857%29.png)
 
 ### Versión del núcleo
 
-~~~bash
 uname -r
-~~~
 
-**Salida**
-
-~~~text
-~~~
+![Versión del núcleo de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%283%29.png)
 
 ### Particiones y sistemas de archivos
 
-~~~bash
 lsblk -f
-~~~
 
-**Salida**
-
-~~~text
-~~~
+![Particiones y puntos de montaje de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%287%29.png)
 
 ### Espacio de la partición raíz
 
-~~~bash
 df -h /
-~~~
 
-**Salida**
-
-~~~text
-~~~
+![Espacio de la partición raíz de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%288%29.png)
 
 ### Montajes configurados
 
-~~~bash
 cat /etc/fstab
-~~~
 
-**Salida**
-
-~~~text
-~~~
+![Contenido de fstab en web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2811%29.png)
 
 ### Interfaces y direcciones IP
 
-~~~bash
 ip -br addr
-~~~
 
-**Salida**
-
-~~~text
-~~~
+![Dirección IP de ens18 en web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2813%29.png)
 
 ### Tabla de rutas
 
-~~~bash
 ip route
-~~~
 
-**Salida**
-
-~~~text
-~~~
+![Tabla de rutas de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2816%29.png)
 
 ### Permisos de sudo
 
-~~~bash
 sudo -l
-~~~
 
-**Salida**
-
-~~~text
-~~~
+![Permisos de sudo de web01](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2817%29.png)
 
 ### Estado del servicio SSH
 
-~~~bash
 systemctl is-active ssh
-~~~
 
-**Salida**
+![Servicio SSH activo](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2818%29.png)
 
-~~~text
-~~~
+### Resultados observados
+
+Pude entrar con daniel. El equipo se llama web01, tiene Debian 13 y pude usar sudo. He añadido algunas capturas de las comprobaciones.
 
 ### Agente de Proxmox
 
-Instala el agente y comprueba que Proxmox muestra la IP en **Resumen**.
+La práctica pide instalar y activar el agente con estas órdenes.
 
-~~~bash
 sudo apt update && sudo apt install -y qemu-guest-agent
 sudo systemctl enable --now qemu-guest-agent
-~~~
 
-**Salidas y comprobación de la IP en Proxmox**
+Al actualizar salió un error del DVD. Edité /etc/apt/sources.list y puse # delante de deb cdrom:. Después repetí la orden y pude continuar.
 
-~~~text
-~~~
+El agente quedó instalado, pero al iniciarlo salió un error. Con ls /dev/virtio-ports/ comprobé que faltaba el directorio.
 
-## Parte E · Preguntas
+![Error al iniciar QEMU Guest Agent](../IMG/sinEntornoGr%C3%A1fico/ImagenSEG%20%2824%29.png)
+
+## Parte E - Preguntas
 
 ### 1. ¿Cuántas particiones ha creado el instalador?
 
-Indica el tamaño, tipo y punto de montaje de cada una.
+Se crearon manualmente cuatro particiones.
 
-| Partición | Tamaño | Tipo | Punto de montaje |
+| Partición | Tamaño aproximado | Tipo | Punto de montaje |
 |---|---|---|---|
-| | | | |
+| /dev/sda1 | 1 GB | Primaria, ext4 | /boot |
+| /dev/sda2 | 10 GB | Primaria, ext4 | / |
+| /dev/sda3 | 10 GB | Primaria, ext4 | /var |
+| /dev/sda4 | 4,8 GB | Primaria, ext4 | /home |
 
 ### 2. ¿Qué identificador usa `/etc/fstab` para cada partición y por qué?
 
+En mi /etc/fstab aparecen UUID para identificar las particiones. Así se pueden reconocer aunque cambie el nombre del disco.
+
 ### 3. ¿Qué habría pasado si hubieras puesto contraseña a root? ¿Cómo darías sudo después a tu usuario?
+
+Podría entrar como root con su contraseña. Para dar sudo a mi usuario, entraría como root, instalaría sudo y añadiría daniel al grupo.
+
+su -
+apt install sudo
+usermod -aG sudo daniel
+
+Después hay que cerrar la sesión del usuario y volver a entrar.
 
 ### 4. ¿Cuánto ha tardado la instalación?
 
@@ -211,11 +192,13 @@ Compáralo después con el clon de la P07.
 
 ## Uso de IA
 
-Puedes usar Jarvis o una IA de Internet para interpretar errores y salidas. Anota qué preguntaste, qué propuso y con qué orden lo verificaste.
+Pregunté a la IA por las pantallas del instalador, las particiones y los errores que me salían.
 
 Nunca compartas contraseñas ni claves privadas.
 
 | Consulta realizada | Propuesta de la IA | Orden de verificación | Resultado |
 |---|---|---|---|
-| | | | |
+| Cómo crear las particiones | Crear /boot, /, /var y /home | Revisión del resumen del instalador | Se crearon cuatro particiones ext4 |
+| Error del repositorio del DVD | Comentar deb cdrom: | sudo apt update | La actualización pudo continuar |
+| Fallo al iniciar el agente | Comprobar el canal VirtIO | ls /dev/virtio-ports/ | El directorio no existía |
  
